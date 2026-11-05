@@ -6,6 +6,8 @@
 
 Образ собирается локально (см. `Dockerfile`): свежий официальный [jc21/nginx-proxy-manager](https://hub.docker.com/r/jc21/nginx-proxy-manager) плюс open-source NTLM-модуль, скомпилированный под ту же версию OpenResty, что и в базовом образе NPM. Берётся форк модуля [greetoz/nginx-ntlm-module](https://github.com/greetoz/nginx-ntlm-module) — в нём исправления очереди кэшированных соединений сверх оригинала [gabihodoroaga/nginx-ntlm-module](https://github.com/gabihodoroaga/nginx-ntlm-module). Стандартный образ NPM без NTLM-модуля с Exchange не работает (NTLM-рукопожатие обрывается — ломаются Outlook, ActiveSync, Autodiscover, EWS, MAPI, RPC).
 
+Готовый мультиплатформенный образ (`linux/amd64` + `linux/arm64`) опубликован на Docker Hub: **[vkosin/npm-ntlm](https://hub.docker.com/r/vkosin/npm-ntlm)** (`docker pull vkosin/npm-ntlm:latest`; доступен и версионный тег вида `:2.16.0`).
+
 ## Структура
 
 ```

@@ -6,6 +6,8 @@ Based on the article: [How to Get Exchange 2019 Working Behind NGINX Proxy Manag
 
 The image is built locally (see `Dockerfile`): the latest official [jc21/nginx-proxy-manager](https://hub.docker.com/r/jc21/nginx-proxy-manager) plus the open-source NTLM module compiled against the same OpenResty version as the NPM base image. The module comes from the [greetoz/nginx-ntlm-module](https://github.com/greetoz/nginx-ntlm-module) fork — it contains cached-connection queue fixes on top of the original [gabihodoroaga/nginx-ntlm-module](https://github.com/gabihodoroaga/nginx-ntlm-module). The stock NPM image does not work with Exchange without the NTLM module (the NTLM handshake breaks — Outlook, ActiveSync, Autodiscover, EWS, MAPI and RPC stop working).
 
+A ready-made multi-platform image (`linux/amd64` + `linux/arm64`) is published on Docker Hub: **[vkosin/npm-ntlm](https://hub.docker.com/r/vkosin/npm-ntlm)** (`docker pull vkosin/npm-ntlm:latest`; a version-pinned tag like `:2.16.0` is also available).
+
 ## Structure
 
 ```
