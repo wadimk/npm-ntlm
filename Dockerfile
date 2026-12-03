@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
 
 # Самый свежий официальный образ Nginx Proxy Manager
-ARG NPM_IMAGE=jc21/nginx-proxy-manager:2.16.0
+ARG NPM_IMAGE=jc21/nginx-proxy-manager:2.17.1
 # Версия OpenResty должна совпадать с той, что в базовом образе
 # nginxproxymanager/nginx-full:certbot-node (см. docker/docker-bake.hcl
 # в репозитории NginxProxyManager/docker-nginx-full)
-ARG OPENRESTY_VERSION=1.31.1.1
+ARG OPENRESTY_VERSION=1.31.8.1
 
 #############
 # Сборка NTLM-модуля под ту же версию OpenResty
